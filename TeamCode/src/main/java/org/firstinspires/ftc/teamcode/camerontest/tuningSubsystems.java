@@ -3,16 +3,14 @@ package org.firstinspires.ftc.teamcode.camerontest;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp()
-public class tuning extends OpMode {
+public class tuningSubsystems extends OpMode {
     private DcMotor intakeMotor;
     private DcMotor flywheel;
-    private Servo servo;
+    private Servo transfer;
     private Servo spindexer;
-
     private final float servoIncrement = 0.005f;
 
     private boolean trianglePress;
@@ -24,9 +22,9 @@ public class tuning extends OpMode {
         intakeMotor.setZeroPowerBehavior((DcMotor.ZeroPowerBehavior.BRAKE));
         flywheel = hardwareMap.get(DcMotor.class, "flywheel");
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        servo = hardwareMap.get(Servo.class, "servo");
+        transfer = hardwareMap.get(Servo.class, "transfer");
         spindexer = hardwareMap.get(Servo.class, "spindexer");
-        servo.setPosition(0.2639f);
+        transfer.setPosition(0.2639f);
         gamepad1.setLedColor(195, 247, 202,10);
     }
 
@@ -39,10 +37,10 @@ public class tuning extends OpMode {
         }
 
         if(gamepad1.dpad_up){
-            servo(0);
+            transfer(0);
         }
         if(gamepad1.dpad_down){
-            servo(0.2639f);
+            transfer(0.2639f);
         }
 
         if(gamepad1.triangle){
@@ -63,7 +61,7 @@ public class tuning extends OpMode {
             spindexer(.9f);
         }
 
-        telemetry.addData("servo pos", servo.getPosition());
+        telemetry.addData("transfer pos", transfer.getPosition());
         telemetry.update();
 
         telemetry.addData("spindex pos", spindexer.getPosition());
@@ -75,9 +73,8 @@ public class tuning extends OpMode {
         intakeMotor.setPower(1);
     }
 
-
-    private void servo(float servoDirection){
-        servo.setPosition(servoDirection);
+    private void transfer(float servoDirection){
+        transfer.setPosition(servoDirection);
     }
 
     private void spindexer(float servoDirection){
