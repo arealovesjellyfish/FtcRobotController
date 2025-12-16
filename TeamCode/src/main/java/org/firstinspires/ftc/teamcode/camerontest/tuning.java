@@ -11,6 +11,7 @@ public class tuning extends OpMode {
     private DcMotor intakeMotor;
     private DcMotor flywheel;
     private Servo servo;
+    private Servo spindexer;
 
     private final float servoIncrement = 0.005f;
 
@@ -24,7 +25,9 @@ public class tuning extends OpMode {
         flywheel = hardwareMap.get(DcMotor.class, "flywheel");
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         servo = hardwareMap.get(Servo.class, "servo");
+        spindexer = hardwareMap.get(Servo.class, "spindexer");
         servo.setPosition(0.2639f);
+        gamepad1.setLedColor(195, 247, 202,10);
     }
 
     @Override
@@ -53,7 +56,17 @@ public class tuning extends OpMode {
             trianglePress=false;
         }
 
+        if(gamepad1.dpad_left){
+            spindexer(0);
+        }
+        if(gamepad1.dpad_right){
+            spindexer(.9f);
+        }
+
         telemetry.addData("servo pos", servo.getPosition());
+        telemetry.update();
+
+        telemetry.addData("spindex pos", spindexer.getPosition());
         telemetry.update();
 
     }
@@ -65,6 +78,10 @@ public class tuning extends OpMode {
 
     private void servo(float servoDirection){
         servo.setPosition(servoDirection);
+    }
+
+    private void spindexer(float servoDirection){
+        spindexer.setPosition(servoDirection);
     }
 
     private void flywheel(float flywheelDirection){
