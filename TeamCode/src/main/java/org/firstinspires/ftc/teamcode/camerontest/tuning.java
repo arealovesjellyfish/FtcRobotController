@@ -24,6 +24,7 @@ public class tuning extends OpMode {
         flywheel = hardwareMap.get(DcMotor.class, "flywheel");
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         servo = hardwareMap.get(Servo.class, "servo");
+        servo.setPosition(0.2639f);
     }
 
     @Override
@@ -35,10 +36,10 @@ public class tuning extends OpMode {
         }
 
         if(gamepad1.dpad_up){
-            servo(1);
+            servo(0);
         }
         if(gamepad1.dpad_down){
-            servo(0);
+            servo(0.2639f);
         }
 
         if(gamepad1.triangle){
@@ -52,6 +53,9 @@ public class tuning extends OpMode {
             trianglePress=false;
         }
 
+        telemetry.addData("servo pos", servo.getPosition());
+        telemetry.update();
+
     }
 
     private void intake(){
@@ -60,7 +64,7 @@ public class tuning extends OpMode {
 
 
     private void servo(float servoDirection){
-        servo.setPosition(1);
+        servo.setPosition(servoDirection);
     }
 
     private void flywheel(float flywheelDirection){
