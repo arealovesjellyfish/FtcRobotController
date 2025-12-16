@@ -58,7 +58,7 @@ public class tuningSubsystems extends OpMode {
             spindexer(0);
         }
         if(gamepad1.dpad_right){
-            spindexer(.9f);
+            spindexer(.22f);
         }
 
         telemetry.addData("transfer pos", transfer.getPosition());
